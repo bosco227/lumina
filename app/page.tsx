@@ -126,13 +126,17 @@ export default function Home() {
 
   useEffect(() => {
     const cached = localStorage.getItem("lumina-project");
-    if (cached) {
+    if (!cached) return;
+
+    const hydrate = window.setTimeout(() => {
       try {
         const project = JSON.parse(cached);
         setFiles(project);
         setPreview(buildPreview(project));
       } catch { /* keep starter */ }
-    }
+    }, 0);
+
+    return () => window.clearTimeout(hydrate);
   }, []);
 
   useEffect(() => {
