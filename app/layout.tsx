@@ -13,7 +13,10 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteUrl ? `https://${siteUrl}` : "http://localhost:3000"),
   title: "Lumina — Editor de código online",
   description: "Crie, teste e compartilhe experiências web direto do navegador.",
-  icons: { icon: "/favicon.svg", shortcut: "/favicon.svg" },
+  icons: {
+    icon: [{ url: "/favicon.svg", type: "image/svg+xml", sizes: "any" }],
+    shortcut: "/favicon.svg",
+  },
   openGraph: {
     title: "Lumina — Editor de código online",
     description: "Código. Preview. Pronto.",
